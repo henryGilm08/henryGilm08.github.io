@@ -136,9 +136,41 @@ footer{padding:3rem 0;color:var(--muted);font-size:.9rem}
     </ol>
   </section>
 
-  <section id="discovery">
-    <h2>Discovery Project</h2>
-  </section>
+      <section id="discovery">
+      <h2>Discovery Project: CanSat Glider</h2>
+      <p>For my Discovery Project, I am working with the glider team on Georgia Tech's CanSat robotics club. Our goal is a glider that can be released about two miles up in the air and guide itself about three miles out to land on a traffic cone.</p>
+
+      <figure>
+        <img src="images/cansat-glider.jpg" alt="The CanSat glider frame">
+        <figcaption>The glider frame, almost finished.</figcaption>
+      </figure>
+
+      <h3>The Idea</h3>
+      <p>I wanted a Discovery Project where I could actually use circuits and robotics while keeping it hands-on, not just coding on a screen. The CanSat glider was a great fit. It combines a physical build with electronics that have to fit into a tight space and work together. I joined the glider team and focused on the electronics side of the project.</p>
+
+      <h3>The Process</h3>
+      <p>My first job was researching the flight controller we would use. It had to be capable enough to steer the glider but small enough to fit inside the glider's inner frame, so I compared options until we found the one we wanted. Before we started working with the flight controller, I wanted a way to practice controlling how the glider moves. I programmed an ESP microcontroller to drive two servos, moving them up and down at the fastest and slowest speeds they could handle. We then connected the servos to the movable parts of the wings to see how the glider tilts and how it would respond in the air. The frame is now almost finished, and our next step is installing the flight controller.</p>
+
+      <figure>
+        <img src="images/esp-servos.jpg" alt="ESP microcontroller wired to two servos">
+        <figcaption>The ESP wired to two servos for testing wing movement.</figcaption>
+      </figure>
+
+      <h3>Successes and Setbacks</h3>
+      <p>Our biggest setback came during throw tests. The glider kept flipping backwards as soon as it left our hands, and we found that the center of mass was in the wrong place. We had to rethink and rebuild how the body was put together while still staying within the weight and length limits set by the CanSat standards. It slowed us down, but it taught me that a design that looks right still has to be tested, and that every part, including where the electronics sit, changes how it flies. My proudest moment was getting the ESP connected to both servos and watching the wings move very fast or very slow, exactly how I had coded them.</p>
+
+      <h3>ECE Skills Gained</h3>
+      <ul>
+        <li><strong>Microcontroller programming:</strong> I wrote code for an ESP to control the speed and movement of two servos.</li>
+        <li><strong>Development setup:</strong> I learned how to connect my computer to an ESP through VS Code and upload code to it.</li>
+        <li><strong>Wiring hardware:</strong> I learned how servos connect to an ESP and how to get each wire into the correct pin.</li>
+        <li><strong>Component research:</strong> I chose a flight controller that met our size and performance requirements.</li>
+        <li><strong>Designing within constraints:</strong> I worked with a team to meet strict weight and length limits.</li>
+      </ul>
+
+      <h3>Final Thoughts</h3>
+      <p>This project increased my interest in the Circuits and Electronic Devices thread. Before, I thought of a glider as something that just needed to be aerodynamic. Now I see how much it depends on electronics, with a controller, servos, and code all working together. It showed me how electronics end up in almost everything. The glider is still in progress, and I plan to stay on the team next semester to help install the flight controller and see it fly toward that cone.</p>
+    </section>
 
   <section id="projects">
     <h2>Technical projects</h2>
