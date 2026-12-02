@@ -155,7 +155,75 @@ footer{padding:3rem 0;color:var(--muted);font-size:.9rem}
         <img src="images/esp-servos.jpg" alt="ESP microcontroller wired to two servos">
         <figcaption>The ESP wired to two servos for testing wing movement.</figcaption>
       </figure>
+             <details>
+        <summary>Show the ESP servo code</summary>
+        <pre style="max-height: 400px; overflow: auto; background: #1e1e1e; color: #d4d4d4; padding: 1em; border-radius: 8px; font-size: 0.85em;"><code>#include &lt;Arduino.h&gt;
+#include &lt;ESP32Servo.h&gt;
 
+Servo myServo;
+Servo myServo2;
+
+const int servoPin = 13;
+const int servoPin2 = 19;
+
+void setup() {
+    Serial.begin(115200);
+
+    myServo.setPeriodHertz(50);
+    myServo.attach(servoPin, 500, 2400);
+
+    myServo2.setPeriodHertz(50);
+    myServo2.attach(servoPin2, 500, 2400);
+
+    Serial.println("Servo program started!");
+}
+
+void loop() {
+
+    // FAST MODE
+    for (int angle = 0; angle &lt;= 180; angle += 5) {
+        myServo.write(angle);
+        myServo2.write(angle);
+        delay(5);
+    }
+
+    for (int angle = 180; angle &gt;= 0; angle -= 5) {
+        myServo.write(angle);
+        myServo2.write(angle);
+        delay(5);
+    }
+
+    delay(1000);
+
+    // SLOW MODE
+    for (int angle = 0; angle &lt;= 180; angle++) {
+        myServo.write(angle);
+        myServo2.write(angle);
+        delay(40);
+    }
+
+    for (int angle = 180; angle &gt;= 0; angle--) {
+        myServo.write(angle);
+        myServo2.write(angle);
+        delay(40);
+    }
+
+    delay(1000);
+
+    // UP AND DOWN MODE
+    myServo.write(0);
+    myServo2.write(0);
+    delay(500);
+
+    myServo.write(180);
+    myServo2.write(180);
+    delay(500);
+}</code></pre>
+      </details>
+      <details>
+        <summary>Show the ESP servo code</summary>
+        <pre style="...">...your code...</pre>
+      </details>
       <h3>Successes and Setbacks</h3>
       <p>Our biggest setback came during throw tests. The glider kept flipping backwards as soon as it left our hands, and we found that the center of mass was in the wrong place. I helped figure out where the center of mass needed to move, and we rebuilt how the body was put together while still staying within the weight and length limits set by the CanSat standards. It slowed us down, but it taught me that a design that looks right still has to be tested, and that every part, including where the electronics sit, changes how it flies. My proudest moment was getting the ESP connected to both servos and watching the wings move very fast or very slow, exactly how I had coded them.</p>
 
